@@ -5,7 +5,7 @@
 This project looks at the relationship between screen time and mental health, using depression (BDI) scores. The full analysis will be in `reports`. Data from: https://www.kaggle.com/datasets/kylefengkfeng209/screen-time-vs-mental-health-ml-ready/dataLinks 
 
 ## How to reproduce the report
-- make 
+- make install
 
 ## Code Description
 

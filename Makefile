@@ -1,8 +1,11 @@
 # Makefile for Final Project 2
 
-.PHONY: all clean
+.PHONY: all clean install
 
 all: reports/Final\ Project\ 2.html
+
+install:
+	Rscript -e "renv::restore(prompt = FALSE)"
 
 # 1. Clean the raw data
 Data\ clean/data_clean.rds: code/00_clean_data.R Data/screen_time_mental_health.csv
