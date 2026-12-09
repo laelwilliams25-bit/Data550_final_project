@@ -1,11 +1,15 @@
 # Makefile for Final Project 2
 
-.PHONY: all clean install
+.PHONY: all clean install docker-run
 
 all: reports/Final\ Project\ 2.html
 
 install:
 	Rscript -e "renv::restore(prompt = FALSE)"
+	
+docker-run:
+	mkdir -p report
+	docker run --rm -v "$(CURDIR)/report:/home/rstudio/project/report" laelwilliams/final2:latest
 
 # 1. Clean the raw data
 Data\ clean/data_clean.rds: code/00_clean_data.R Data/screen_time_mental_health.csv

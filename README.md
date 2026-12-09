@@ -1,15 +1,41 @@
 # Final Project: Screen Time and Mental Health
 
-## Overview
+###### Overview #######
 
-This project looks at the relationship between screen time and mental health, using depression (BDI) scores. The full analysis will be in `reports`. Data from: https://www.kaggle.com/datasets/kylefengkfeng209/screen-time-vs-mental-health-ml-ready/dataLinks 
+This project looks at the relationship between screen time and mental health, using depression (BDI) scores. The full analysis will be in the folder `reports`. The report produced by Docker will be in the folder `report`.
 
-## How to reproduce the report
-- make install
+Data from: https://www.kaggle.com/datasets/kylefengkfeng209/screen-time-vs-mental-health-ml-ready 
+####
 
-## Code Description
 
-## Code Description
+
+#### How to reproduce the report #### 
+```bash
+make install && make all
+```
+- The report will be saved as `reports/Final Project 2.html`.
+####
+
+
+
+#### Docker #### 
+Link: https://hub.docker.com/r/laelwilliams/final2 
+
+** Building the image:
+```bash
+docker build -t laelwilliams/final2 .
+```
+
+** Create the report automatically: 
+```bash
+make docker-run
+```
+- This will produce an HTML in a folder titled report NOT reports. Here: `report/Final Project 2.html`
+- this folder was created for the docker portion of our final project 
+####
+
+
+#### Code Description #### 
 
 `code/00_clean_data.R`
 - reads the raw data `Data/screen_time_mental_health.csv`
@@ -31,11 +57,12 @@ This project looks at the relationship between screen time and mental health, us
 - saves the final report as `reports/Final Project 2.html`
 
 `Final Project 2.Rmd`
-- describes the final project proposal
+- describes the final project 
 - loads the tables saved by `code/01_make_tables.R`
 - loads the figures saved by `code/02_make_figures.R`
 - displays the tables and figures with the descriptions 
+- this file WILL render the final HTML when running the make commands
 
 `Final Project Proposal.Rmd`
-- original Rmd submission on canvas
-- shows all of the code and description to make all tables and figures
+- original Rmd submission on canvas for Final Project: 2 (this is NOT Rmd file that renders the report with the make commands)
+- shows all of the original code 
